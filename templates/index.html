@@ -68,7 +68,7 @@
 </head>
 <body>
     <h1>Детекция пешеходов на переходе</h1>
-    <p>Загрузите изображение, и нейросеть подсчитает количество людей.</p>
+    <p>Загрузите изображение.</p>
 
     <div class="upload-form">
         <form id="uploadForm" enctype="multipart/form-data">
@@ -107,12 +107,12 @@
                     return;
                 }
 
-                document.getElementById('stats').innerText = 'Обнаружено пешеходов: ' + data.count;
+                document.getElementById('stats').innerText = 'Количество пешеходов: ' + data.count;
                 const img = document.getElementById('resultImg');
                 img.src = data.image_url + '?' + Date.now();
                 img.style.display = 'block';
             } catch (err) {
-                document.getElementById('stats').innerText = 'Ошибка соединения с сервером';
+                document.getElementById('stats').innerText = 'Запустите сервер: python app.py';
                 console.error(err);
             }
         };
